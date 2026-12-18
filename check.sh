@@ -17,6 +17,8 @@ grep -F 座標を隠す $F | grep -qF 場所が分からない && { print "NG: �
 grep -F 'Hide coordinates' $F | grep -qF 'keeps your location out' && { print "NG: Hide coordinates を言いすぎ"; ng=1; }
 # 値段の決まり
 for i in 30分 1台に1回 買い切り 購入を復元 '30 minutes' 'once per device' 'one-time purchase' 'Restore Purchase'; do need "$i"; done
-# Mac は見るだけ・警告は目安
-for i in 見るだけ 目安 '安全を保証' 'view only' 'guide only' 'not guarantee'; do need "$i"; done
+# 警告は目安
+for i in 目安 '安全を保証' 'guide only' 'not guarantee'; do need "$i"; done
+# Mac では配らない(2026-12-19 舘田さん決定)ので、Mac で使える話を書かない
+grep -q 'Mac' $F && { print "NG: Mac の話が残っている"; ng=1; }
 [ $ng = 0 ] && print "check: PASS" || { print "check: FAIL"; exit 1; }
